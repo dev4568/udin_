@@ -161,7 +161,7 @@ export default function Payment() {
             </Button>
             <div className="hidden sm:block w-px h-6 bg-gray-300" />
             <h1 className="hidden sm:block text-lg font-semibold text-gray-900">
-              Complete Payment
+              Complete UDIN Payment
             </h1>
           </div>
           <div className="flex items-center gap-2">
