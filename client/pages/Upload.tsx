@@ -125,6 +125,14 @@ export default function Upload() {
       tier: "Standard",
     }));
 
+    // Save to temporary memory (localStorage for demo)
+    const tempData = {
+      files: uploadFiles,
+      timestamp: new Date().toISOString(),
+      sessionId: Math.random().toString(36).substr(2, 9)
+    };
+    localStorage.setItem('udin_temp_upload', JSON.stringify(tempData));
+
     setFiles((prev) => [...prev, ...uploadFiles]);
 
     // Simulate upload progress
