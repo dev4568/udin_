@@ -106,15 +106,15 @@ export default function Signup() {
       userId,
       tempPassword,
       createdAt: new Date().toISOString(),
-      isFirstLogin: true
+      isFirstLogin: true,
     };
 
     // Save to localStorage (in real app, this would be API call)
-    localStorage.setItem('udin_user_data', JSON.stringify(userData));
+    localStorage.setItem("udin_user_data", JSON.stringify(userData));
 
     // Retrieve uploaded documents from temporary memory
-    const tempUpload = localStorage.getItem('udin_temp_upload');
-    const tempCost = localStorage.getItem('udin_temp_cost');
+    const tempUpload = localStorage.getItem("udin_temp_upload");
+    const tempCost = localStorage.getItem("udin_temp_cost");
 
     if (tempUpload) {
       // Save uploaded document from temporary memory
@@ -122,23 +122,28 @@ export default function Signup() {
       const userUploadData = {
         ...uploadData,
         userId,
-        savedAt: new Date().toISOString()
+        savedAt: new Date().toISOString(),
       };
-      localStorage.setItem('udin_user_uploads', JSON.stringify(userUploadData));
+      localStorage.setItem("udin_user_uploads", JSON.stringify(userUploadData));
     }
 
     // Welcome message simulation (in real app, this would send actual SMS/Email)
     const welcomeMessage = `Welcome to UDIN! Your User ID: ${userId}, Temporary Password: ${tempPassword}. Please login to complete your document processing.`;
-    console.log('SMS/Email sent:', welcomeMessage);
-    alert(`Account created! User ID: ${userId}, Temp Password: ${tempPassword}`);
+    console.log("SMS/Email sent:", welcomeMessage);
+    alert(
+      `Account created! User ID: ${userId}, Temp Password: ${tempPassword}`,
+    );
 
     // Auto Login First Time to Dashboard (simulate login)
-    localStorage.setItem('udin_session', JSON.stringify({
-      userId,
-      isLoggedIn: true,
-      loginTime: new Date().toISOString(),
-      isFirstLogin: true
-    }));
+    localStorage.setItem(
+      "udin_session",
+      JSON.stringify({
+        userId,
+        isLoggedIn: true,
+        loginTime: new Date().toISOString(),
+        isFirstLogin: true,
+      }),
+    );
 
     // Payment Screen Open - Navigate to payment
     navigate("/payment");
@@ -192,9 +197,12 @@ export default function Signup() {
               <div className="mx-auto mb-4 p-3 rounded-full bg-primary/10">
                 <UserPlus className="h-8 w-8 text-primary" />
               </div>
-              <CardTitle className="text-2xl">Create Your UDIN Account</CardTitle>
+              <CardTitle className="text-2xl">
+                Create Your UDIN Account
+              </CardTitle>
               <CardDescription>
-                Complete your registration to process your documents and receive your unique UDIN User ID
+                Complete your registration to process your documents and receive
+                your unique UDIN User ID
               </CardDescription>
             </CardHeader>
             <CardContent>

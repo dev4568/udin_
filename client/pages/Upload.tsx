@@ -90,25 +90,31 @@ export default function Upload() {
 
     // Validate file types according to UDIN requirements
     const allowedTypes = [
-      'image/jpeg',
-      'image/jpg',
-      'application/pdf',
-      'application/msword',
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      'application/vnd.ms-excel',
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      "image/jpeg",
+      "image/jpg",
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/vnd.ms-excel",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     ];
 
-    const invalidFiles = newFiles.filter(file => !allowedTypes.includes(file.type));
+    const invalidFiles = newFiles.filter(
+      (file) => !allowedTypes.includes(file.type),
+    );
     if (invalidFiles.length > 0) {
-      alert(`Invalid file types detected. Only JPG, JPEG, PDF, Word, and Excel files are allowed.`);
+      alert(
+        `Invalid file types detected. Only JPG, JPEG, PDF, Word, and Excel files are allowed.`,
+      );
       return;
     }
 
     // Validate file sizes (1KB to 50MB)
     const minSize = 1024; // 1KB
     const maxSize = 50 * 1024 * 1024; // 50MB
-    const oversizedFiles = newFiles.filter(file => file.size < minSize || file.size > maxSize);
+    const oversizedFiles = newFiles.filter(
+      (file) => file.size < minSize || file.size > maxSize,
+    );
     if (oversizedFiles.length > 0) {
       alert(`File size must be between 1KB and 50MB.`);
       return;
@@ -129,9 +135,9 @@ export default function Upload() {
     const tempData = {
       files: uploadFiles,
       timestamp: new Date().toISOString(),
-      sessionId: Math.random().toString(36).substr(2, 9)
+      sessionId: Math.random().toString(36).substr(2, 9),
     };
-    localStorage.setItem('udin_temp_upload', JSON.stringify(tempData));
+    localStorage.setItem("udin_temp_upload", JSON.stringify(tempData));
 
     setFiles((prev) => [...prev, ...uploadFiles]);
 
@@ -230,10 +236,10 @@ export default function Upload() {
     // Save cost calculation to temporary memory
     const tempCostData = {
       costBreakdown,
-      files: files.filter(f => f.documentTypeId),
-      timestamp: new Date().toISOString()
+      files: files.filter((f) => f.documentTypeId),
+      timestamp: new Date().toISOString(),
     };
-    localStorage.setItem('udin_temp_cost', JSON.stringify(tempCostData));
+    localStorage.setItem("udin_temp_cost", JSON.stringify(tempCostData));
 
     setShowCostPopup(false);
     // Redirect to sign-up screen as per UDIN flow
@@ -298,7 +304,8 @@ export default function Upload() {
               UDIN Professional Services
             </h1>
             <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4">
-              Upload your documents for professional UDIN processing. Supported formats: JPG, JPEG, PDF, Word Files, Excel (1KB - 50MB)
+              Upload your documents for professional UDIN processing. Supported
+              formats: JPG, JPEG, PDF, Word Files, Excel (1KB - 50MB)
             </p>
           </div>
 
@@ -309,7 +316,8 @@ export default function Upload() {
                 Upload Documents
               </CardTitle>
               <CardDescription>
-                Upload your documents for UDIN processing. Supported formats: JPG, JPEG, PDF, Word Files, Excel. File size: 1KB - 50MB.
+                Upload your documents for UDIN processing. Supported formats:
+                JPG, JPEG, PDF, Word Files, Excel. File size: 1KB - 50MB.
               </CardDescription>
             </CardHeader>
             <CardContent>
