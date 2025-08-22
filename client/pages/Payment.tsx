@@ -39,7 +39,24 @@ export default function Payment() {
   const [error, setError] = useState<string>("");
 
   useEffect(() => {
-    // Get payment details from URL params or navigation state
+    // Get payment details from temporary storage (UDIN flow)
+    const tempCostData = localStorage.getItem("udin_temp_cost");
+
+    if (tempCostData) {
+      const costData = JSON.parse(tempCostData);
+      // Use the first document for demo (in real app, handle multiple documents)
+      const firstDoc = costData.files[0];
+      if (firstDoc) {
+        setPaymentDetails({
+          documentTypeId: firstDoc.documentTypeId,
+          tier: firstDoc.tier,
+          quantity: 1,
+        });
+        return;
+      }
+    }
+
+    // Fallback to URL params if no temp data
     const documentId = searchParams.get("document") || "cert-net-worth";
     const tier = searchParams.get("tier") || "Standard";
     const quantity = parseInt(searchParams.get("quantity") || "1");
@@ -76,6 +93,32 @@ export default function Payment() {
     try {
       // Simulate Razorpay payment processing
       await new Promise((resolve) => setTimeout(resolve, 3000));
+
+      // Save Payment Detailed Information to database (localStorage for demo)
+      const userData = JSON.parse(
+        localStorage.getItem("udin_user_data") || "{}",
+      );
+      const paymentData = {
+        paymentId: `PAY_${Date.now()}`,
+        userId: userData.userId,
+        amount: orderTotal.totalAmount,
+        breakdown: orderTotal,
+        documentDetails: paymentDetails,
+        paymentMethod: "razorpay",
+        status: "completed",
+        timestamp: new Date().toISOString(),
+        transactionId: `TXN_${Math.random().toString(36).substr(2, 9)}`,
+      };
+
+      // Save to localStorage (in real app, this would be API call)
+      localStorage.setItem("udin_payment_data", JSON.stringify(paymentData));
+
+      // Payment Confirmation to Email & Mobile (simulation)
+      const confirmationMessage = `UDIN Payment Confirmed! Amount: ₹${orderTotal.totalAmount.toFixed(2)}, Transaction ID: ${paymentData.transactionId}. Your documents are being processed.`;
+      console.log(
+        "Payment confirmation sent via SMS/Email:",
+        confirmationMessage,
+      );
 
       setProcessing(false);
       setShowSuccessDialog(true);
@@ -123,7 +166,7 @@ export default function Payment() {
             </Button>
             <div className="hidden sm:block w-px h-6 bg-gray-300" />
             <h1 className="hidden sm:block text-lg font-semibold text-gray-900">
-              Complete Payment
+              Complete UDIN Payment
             </h1>
           </div>
           <div className="flex items-center gap-2">
