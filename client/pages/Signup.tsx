@@ -192,9 +192,9 @@ export default function Signup() {
               <div className="mx-auto mb-4 p-3 rounded-full bg-primary/10">
                 <UserPlus className="h-8 w-8 text-primary" />
               </div>
-              <CardTitle className="text-2xl">Create Your Account</CardTitle>
+              <CardTitle className="text-2xl">Create Your UDIN Account</CardTitle>
               <CardDescription>
-                Sign up to track your documents and access UDIN services
+                Complete your registration to process your documents and receive your unique UDIN User ID
               </CardDescription>
             </CardHeader>
             <CardContent>
