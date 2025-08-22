@@ -381,7 +381,7 @@ export default function Signup() {
                     size="lg"
                     disabled={!emailVerified && !phoneVerified}
                   >
-                    Create Account & Continue to Payment
+                    Create UDIN Account & Proceed to Payment
                   </Button>
                 </form>
               )}
