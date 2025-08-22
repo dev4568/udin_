@@ -94,6 +94,27 @@ export default function Payment() {
       // Simulate Razorpay payment processing
       await new Promise((resolve) => setTimeout(resolve, 3000));
 
+      // Save Payment Detailed Information to database (localStorage for demo)
+      const userData = JSON.parse(localStorage.getItem('udin_user_data') || '{}');
+      const paymentData = {
+        paymentId: `PAY_${Date.now()}`,
+        userId: userData.userId,
+        amount: orderTotal.totalAmount,
+        breakdown: orderTotal,
+        documentDetails: paymentDetails,
+        paymentMethod: 'razorpay',
+        status: 'completed',
+        timestamp: new Date().toISOString(),
+        transactionId: `TXN_${Math.random().toString(36).substr(2, 9)}`
+      };
+
+      // Save to localStorage (in real app, this would be API call)
+      localStorage.setItem('udin_payment_data', JSON.stringify(paymentData));
+
+      // Payment Confirmation to Email & Mobile (simulation)
+      const confirmationMessage = `UDIN Payment Confirmed! Amount: ₹${orderTotal.totalAmount.toFixed(2)}, Transaction ID: ${paymentData.transactionId}. Your documents are being processed.`;
+      console.log('Payment confirmation sent via SMS/Email:', confirmationMessage);
+
       setProcessing(false);
       setShowSuccessDialog(true);
 
