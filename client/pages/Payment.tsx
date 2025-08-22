@@ -39,7 +39,24 @@ export default function Payment() {
   const [error, setError] = useState<string>("");
 
   useEffect(() => {
-    // Get payment details from URL params or navigation state
+    // Get payment details from temporary storage (UDIN flow)
+    const tempCostData = localStorage.getItem('udin_temp_cost');
+
+    if (tempCostData) {
+      const costData = JSON.parse(tempCostData);
+      // Use the first document for demo (in real app, handle multiple documents)
+      const firstDoc = costData.files[0];
+      if (firstDoc) {
+        setPaymentDetails({
+          documentTypeId: firstDoc.documentTypeId,
+          tier: firstDoc.tier,
+          quantity: 1,
+        });
+        return;
+      }
+    }
+
+    // Fallback to URL params if no temp data
     const documentId = searchParams.get("document") || "cert-net-worth";
     const tier = searchParams.get("tier") || "Standard";
     const quantity = parseInt(searchParams.get("quantity") || "1");
