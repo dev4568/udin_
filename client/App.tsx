@@ -13,6 +13,8 @@ import Signup from "./pages/Signup";
 import Payment from "./pages/Payment";
 import Dashboard from "./pages/Dashboard";
 import Admin from "./pages/Admin";
+import Profile from "./pages/Profile";
+import Transactions from "./pages/Transactions";
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
 import Pricing from "./pages/Pricing";
