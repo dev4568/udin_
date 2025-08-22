@@ -224,7 +224,19 @@ export default function Upload() {
   };
 
   const handleProceedToRegistration = () => {
+    // Calculate price as per criteria
+    const costBreakdown = calculateCost();
+
+    // Save cost calculation to temporary memory
+    const tempCostData = {
+      costBreakdown,
+      files: files.filter(f => f.documentTypeId),
+      timestamp: new Date().toISOString()
+    };
+    localStorage.setItem('udin_temp_cost', JSON.stringify(tempCostData));
+
     setShowCostPopup(false);
+    // Redirect to sign-up screen as per UDIN flow
     navigate("/signup");
   };
 
