@@ -450,7 +450,7 @@ export default function Upload() {
               <p className="text-sm text-gray-500 mt-2">
                 {files.some((f) => f.documentTypeId === "")
                   ? "Please select a document type for all files to continue"
-                  : "Next: Create an account to track your documents"}
+                  : "Next: Sign-up with OTP verification"}
               </p>
             </div>
           )}
