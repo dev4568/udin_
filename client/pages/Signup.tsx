@@ -96,6 +96,51 @@ export default function Signup() {
       return;
     }
 
+    // Allocation of USER ID and Temporary Password
+    const userId = `UDIN${Date.now().toString().slice(-6)}`;
+    const tempPassword = Math.random().toString(36).slice(-8);
+
+    // Save user data with ID
+    const userData = {
+      ...formData,
+      userId,
+      tempPassword,
+      createdAt: new Date().toISOString(),
+      isFirstLogin: true
+    };
+
+    // Save to localStorage (in real app, this would be API call)
+    localStorage.setItem('udin_user_data', JSON.stringify(userData));
+
+    // Retrieve uploaded documents from temporary memory
+    const tempUpload = localStorage.getItem('udin_temp_upload');
+    const tempCost = localStorage.getItem('udin_temp_cost');
+
+    if (tempUpload) {
+      // Save uploaded document from temporary memory
+      const uploadData = JSON.parse(tempUpload);
+      const userUploadData = {
+        ...uploadData,
+        userId,
+        savedAt: new Date().toISOString()
+      };
+      localStorage.setItem('udin_user_uploads', JSON.stringify(userUploadData));
+    }
+
+    // Welcome message simulation (in real app, this would send actual SMS/Email)
+    const welcomeMessage = `Welcome to UDIN! Your User ID: ${userId}, Temporary Password: ${tempPassword}. Please login to complete your document processing.`;
+    console.log('SMS/Email sent:', welcomeMessage);
+    alert(`Account created! User ID: ${userId}, Temp Password: ${tempPassword}`);
+
+    // Auto Login First Time to Dashboard (simulate login)
+    localStorage.setItem('udin_session', JSON.stringify({
+      userId,
+      isLoggedIn: true,
+      loginTime: new Date().toISOString(),
+      isFirstLogin: true
+    }));
+
+    // Payment Screen Open - Navigate to payment
     navigate("/payment");
   };
 
