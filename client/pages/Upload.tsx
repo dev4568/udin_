@@ -297,9 +297,7 @@ export default function Upload() {
                 Upload Documents
               </CardTitle>
               <CardDescription>
-                Upload your documents for professional CA services including
-                audit, certification, compliance, and taxation with UDIN
-                support. Supported formats: PDF, DOC, DOCX, TXT, and more.
+                Upload your documents for UDIN processing. Supported formats: JPG, JPEG, PDF, Word Files, Excel. File size: 1KB - 50MB.
               </CardDescription>
             </CardHeader>
             <CardContent>
