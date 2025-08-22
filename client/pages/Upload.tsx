@@ -445,7 +445,7 @@ export default function Upload() {
                 }
                 className="px-8"
               >
-                Continue to Registration
+                Continue to Sign-up
               </Button>
               <p className="text-sm text-gray-500 mt-2">
                 {files.some((f) => f.documentTypeId === "")
