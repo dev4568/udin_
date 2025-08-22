@@ -286,8 +286,7 @@ export default function Upload() {
               UDIN Professional Services
             </h1>
             <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4">
-              Upload your documents for professional chartered accountant
-              services with UDIN certification and compliance
+              Upload your documents for professional UDIN processing. Supported formats: JPG, JPEG, PDF, Word Files, Excel (1KB - 50MB)
             </p>
           </div>
 
