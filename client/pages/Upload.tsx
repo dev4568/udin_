@@ -88,6 +88,32 @@ export default function Upload() {
       return;
     }
 
+    // Validate file types according to UDIN requirements
+    const allowedTypes = [
+      'image/jpeg',
+      'image/jpg',
+      'application/pdf',
+      'application/msword',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'application/vnd.ms-excel',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    ];
+
+    const invalidFiles = newFiles.filter(file => !allowedTypes.includes(file.type));
+    if (invalidFiles.length > 0) {
+      alert(`Invalid file types detected. Only JPG, JPEG, PDF, Word, and Excel files are allowed.`);
+      return;
+    }
+
+    // Validate file sizes (1KB to 50MB)
+    const minSize = 1024; // 1KB
+    const maxSize = 50 * 1024 * 1024; // 50MB
+    const oversizedFiles = newFiles.filter(file => file.size < minSize || file.size > maxSize);
+    if (oversizedFiles.length > 0) {
+      alert(`File size must be between 1KB and 50MB.`);
+      return;
+    }
+
     const uploadFiles: UploadedFile[] = newFiles.map((file) => ({
       id: Math.random().toString(36).substr(2, 9),
       name: file.name,
